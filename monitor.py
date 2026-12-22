@@ -116,8 +116,14 @@ def main(argv=None, transport=post):
     parser.add_argument("--interval", type=int, default=30)
     for flag in ("once", "demo", "dry-run"):
         parser.add_argument("--" + flag, action="store_true")
+    parser.add_argument("--no-promo", action="store_true",
+                        help="hide the one-line ChainPulse Pro hint printed on stderr at startup")
     args = parser.parse_args(argv)
     if args.demo:
+        if not args.no_promo:
+            # stderr only: never mixed into stdout, --demo payloads or Telegram alerts.
+            print("ChainPulse Lite · multi-wallet Pro/Team: https://wj77778design.github.io/chainpulse/"
+                  "  (hide with --no-promo)", file=sys.stderr)
         return demo()
     chain = args.chain or "evm"
     if chain not in CHAINS and (chain != "evm" or not (args.rpc_url and args.symbol)):
@@ -144,6 +150,10 @@ def main(argv=None, transport=post):
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not (args.dry_run or args.once or (token and chat)):
         parser.error("set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID or use --dry-run")
+    if not args.no_promo:
+        # stderr only: never mixed into stdout, --demo payloads or Telegram alerts.
+        print("ChainPulse Lite · multi-wallet Pro/Team: https://wj77778design.github.io/chainpulse/"
+              "  (hide with --no-promo)", file=sys.stderr)
 
     def send():
         reply = transport(f"https://api.telegram.org/bot{token}/sendMessage", payload(chat, message))

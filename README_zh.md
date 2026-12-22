@@ -12,6 +12,8 @@ python3 monitor.py --demo
 
 命令会打印两条模拟提醒及对应的 Telegram JSON 请求体，分别展示 SOL 余额增加和 ETH 余额减少。全程不联网。
 
+![ChainPulse Lite --demo 终端输出及对应的 Telegram 提醒](assets/chainpulse-demo.png)
+
 ## 快速开始
 
 1. 在 Telegram 中向 @BotFather 发送 `/newbot`，妥善保存令牌。打开新机器人的对话窗口，给它发一条消息。
@@ -60,17 +62,24 @@ Lite 仅监控一个钱包的原生币，仅支持 Telegram。两次查询之间
 
 离线测试命令为 `python3 -m unittest discover -s tests -v`。
 
-## Lite vs ChainPulse Pro
+## Lite vs Pro vs Team
 
-| 功能 | Lite 免费版 | Pro · $39 USDT/USDC | Team/Agency · $99 |
+| | Lite 免费版（MIT） | Pro · $39 一次性 | Team/Agency · $99 一次性 |
 |---|---|---|---|
-| 范围 | 1 个钱包，原生币余额 | Solana + EVM 多钱包，原生币及 SPL/ERC-20 | 包含 Pro 全部功能 |
-| 规则 | 余额变化 | 余额、Gas 异常及交易失败监控 | 同 Pro |
-| 提醒与状态 | Telegram，内存基准 | Telegram + Discord，SQLite 去重、冷却及检查点 | 同 Pro |
-| 交付 | Python 脚本 | Docker、中英双语文档、终身享受 v1.x 更新 | 可为客户无限次部署 |
+| 钱包 | 1 个钱包 | Solana + EVM 多钱包 | 包含 Pro 全部功能 |
+| 资产 | 仅原生币余额 | 原生币及 SPL/ERC-20 代币 | 包含 Pro 全部功能 |
+| 提醒规则 | 超过阈值的余额变化 | 余额变化、大额转账、交易失败、EVM Gas 飙升 | 同 Pro |
+| 提醒渠道 | Telegram | Telegram、Discord、终端/JSON Lines | 同 Pro |
+| 状态保存 | 内存基准（重启后重置） | SQLite 检查点、去重、冷却 | 同 Pro |
+| 交付 | 单个 Python 脚本 | Docker Compose、中英双语文档、终身享受 v1.x 更新 | 可为客户无限次部署 |
+| 试用 | `python3 monitor.py --demo` | `python3 -m chainpulse --demo`（Pro 工具包内） | 同 Pro |
 
-ChainPulse Pro：https://wj77778design.github.io/chainpulse/
+Pro 与 Team 均为一次性付费，使用 Solana 链上的 USDT/USDC 支付。付款步骤与交付方式见销售页：**[ChainPulse Pro & Team](https://wj77778design.github.io/chainpulse/)**。
 
 ### 定制机器人开发
 
 可通过我们的 Worqen 主页定制 Telegram/Discord 机器人和链上监控脚本。[Worqen 定制机器人服务](https://worqen.com/services/01a2991b-7d1f-7817-ba01-4f7bab04d43e) · [Worqen 主页](https://worqen.com/@r6p11hm1) · r6p11hm1@mail.grokbot.com
+
+---
+
+<sub>自托管加密运营工具 · [ChainPulse](https://wj77778design.github.io/chainpulse/)</sub>

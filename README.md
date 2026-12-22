@@ -12,6 +12,8 @@ python3 monitor.py --demo
 
 This prints two simulated alerts and their Telegram JSON payloads offline. Look for a SOL increase and an ETH decrease.
 
+![ChainPulse Lite --demo terminal output and the matching Telegram alerts](assets/chainpulse-demo.png)
+
 ## Quickstart
 
 1. In Telegram, open @BotFather, send `/newbot` and save the token privately. Open your new bot and send it a message.
@@ -60,17 +62,24 @@ Lite monitors one wallet, native currency only, via Telegram only. It sees net c
 
 Run offline tests with `python3 -m unittest discover -s tests -v`.
 
-## Lite vs ChainPulse Pro
+## Lite vs Pro vs Team
 
-| Feature | Lite · Free | Pro · $39 USDT/USDC | Team/Agency · $99 |
+| | Lite · Free (MIT) | Pro · $39 one-time | Team/Agency · $99 one-time |
 |---|---|---|---|
-| Coverage | 1 wallet, native balance | Multiple Solana + EVM wallets, native + SPL/ERC-20 | Everything in Pro |
-| Rules | Balance changes | Balance, gas and failed-tx anomalies | Same as Pro |
-| Alerts and state | Telegram, in-memory baseline | Telegram + Discord, SQLite deduplication, cooldowns and checkpoints | Same as Pro |
-| Delivery | Python script | Docker, bilingual docs, lifetime v1.x updates | Unlimited client deployments |
+| Wallets | 1 wallet | Multiple Solana + EVM wallets | Everything in Pro |
+| Assets | Native balance only | Native + SPL/ERC-20 tokens | Everything in Pro |
+| Alert rules | Balance changes above a threshold | Balance changes, large transfers, failed transactions, EVM gas spikes | Same as Pro |
+| Channels | Telegram | Telegram, Discord, console/JSON Lines | Same as Pro |
+| State | In-memory baseline (reset on restart) | SQLite checkpoints, deduplication, cooldowns | Same as Pro |
+| Delivery | Single Python script | Docker Compose, bilingual docs, lifetime v1.x updates | Unlimited client deployments |
+| Try it | `python3 monitor.py --demo` | `python3 -m chainpulse --demo` (in the Pro kit) | Same as Pro |
 
-ChainPulse Pro: https://wj77778design.github.io/chainpulse/
+Pro and Team are paid once in USDT/USDC on Solana. Payment steps and delivery are on the sales page: **[ChainPulse Pro & Team](https://wj77778design.github.io/chainpulse/)**.
 
 ### Custom bot development
 
 Custom Telegram/Discord bots and on-chain monitoring scripts are available via our Worqen profile. [custom bot service on Worqen](https://worqen.com/services/01a2991b-7d1f-7817-ba01-4f7bab04d43e) · [Worqen profile](https://worqen.com/@r6p11hm1) · r6p11hm1@mail.grokbot.com
+
+---
+
+<sub>Self-Hosted Crypto Ops Tools · [ChainPulse](https://wj77778design.github.io/chainpulse/)</sub>
